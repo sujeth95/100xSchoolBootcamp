@@ -1,7 +1,5 @@
-function Header() {
-    return <div>
-        <h4>Header file</h4>
-    </div>
+export function DisplayToggle() {
+    return <div><h1>Sujeet Oraon</h1></div>
 }
 
-export default Header;
+export default DisplayToggle;
