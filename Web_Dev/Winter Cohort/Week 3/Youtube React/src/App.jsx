@@ -106,26 +106,106 @@ function App() {
   // </div>
   // )
   // ----------HANDLING RADIO AND DROPDOWN------
-  const [gender, setGender] = useState('female');
-  const [city, setCity] = useState("delhi");
+  // const [gender, setGender] = useState('female');
+  // const [city, setCity] = useState("delhi");
+  // return (
+  //   <div>
+  //     <h1>Handle Radio and Dropdown</h1>
+  //     <h4>Select Gender</h4>
+  //     <input onChange={(event) => setGender(event.target.value)} checked={gender == 'male'} type="radio" name="gender" id="male" value={"male"}/>
+  //     <label htmlFor="male">Male</label>
+  //     <input onChange={(event) => setGender(event.target.value)} checked={gender == 'female'} type="radio" name="gender" id="female" value="female"/>
+  //     <label htmlFor="female">Female</label>
+  //     <br />
+  //     <h2>Selected Gender: {gender}</h2>
+  //     <h4>Select City:</h4>
+  //     <select onChange={(event) => setCity(event.target.value)} defaultValue={"delhi"}>
+  //       <option value="noida">Noida</option>
+  //       <option value="gurgaon">Gurgaon</option>
+  //       <option value="delhi">Delhi</option>
+  //     </select>
+
+  //     <h2>Selected City: {city}</h2>
+  //   </div>
+  // )
+
+  // -----------LOOPS IN JSX WITH MAP FUNCTION----------
+  // const userData = ['anil', 'Sam', 'peter', 'bruce'];
+  const CollegeData = ['IET', 'IIT', 'NIT'];
+
+  const userData = [
+    {
+      name: "Sujeet",
+      age: "23",
+      email: "sujeet@gmail.com",
+      id: 1
+    },
+    {
+      name: "Sam",
+      age: "34",
+      email: "sam@gmail.com",
+      id: 2
+    },
+    {
+      name: "Peter",
+      age: "20",
+      email: "peter@gmail.com",
+      id: 3
+    },
+    {
+      name: "Bruce",
+      age: "50",
+      email: "bruce@gmail.com",
+      id: 4
+    }
+  ]
+
+
   return (
     <div>
-      <h1>Handle Radio and Dropdown</h1>
-      <h4>Select Gender</h4>
-      <input onChange={(event) => setGender(event.target.value)} checked={gender == 'male'} type="radio" name="gender" id="male" value={"male"}/>
-      <label htmlFor="male">Male</label>
-      <input onChange={(event) => setGender(event.target.value)} checked={gender == 'female'} type="radio" name="gender" id="female" value="female"/>
-      <label htmlFor="female">Female</label>
-      <br />
-      <h2>Selected Gender: {gender}</h2>
-      <h4>Select City:</h4>
-      <select onChange={(event) => setCity(event.target.value)} defaultValue={"delhi"}>
-        <option value="noida">Noida</option>
-        <option value="gurgaon">Gurgaon</option>
-        <option value="delhi">Delhi</option>
-      </select>
+      <h1>Loop in JSX with Map Function</h1>
+      <table border={"2"}>
+        <thead>
+          <tr>
+            <td>Id</td>
+            <td>Name</td>
+            <td>Email</td>
+            <td>Age</td>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            userData.map((user) => (  //important
+              <tr key={user.id}>
+                <td>{user.id}</td>
+                <td>{user.name}</td>
+                <td>{user.email}</td>
+                <td>{user.age}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
 
-      <h2>Selected City: {city}</h2>
+      <h1>Dummy Table</h1>
+      <table border={"2"}>
+        <thead>
+          <tr>
+            <td>Id</td>
+            <td>Name</td>
+            <td>Email</td>
+            <td>Age</td>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Sujeet</td>
+            <td>sujeet@gmail.com</td>
+            <td>22</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   )
 }
