@@ -53,56 +53,79 @@ function App() {
   const [password, setPassword] = useState("");
   const [email, setEmail] = useState("");
 
+  // return (
+  // <div>
+  // //   <h1>Multiple condition in React js</h1>
+  // //   <button onClick={() => setCount(count + 1)}>Counter</button>
+  // //   <br />
+  // //   <h1>{
+  // //     count !== 0 ? <>Condition {count}</> : "Condition 0"
+  // //   }
+  // //   </h1>
+  // </div>
+  // ------------MORE ABOUT PROPS--------------------
+  // <div>
+  // <h1>Props in React js</h1>
+  //   <Wrapper>
+  //     <h1>Hello Everyone</h1>
+  //   </Wrapper>
+  // </div>
+  // ---------GET INPUT FIELD VALUE-----------------------
+  // <div>
+  //   <h1>Get Input field Value</h1>
+  //   <input type="text" value={val}onChange={(event) => setVal(event.target.value)} placeholder="Input user name"/>
+  //   <button onClick={() => setVal("")}>Clear Value</button>
+  //   <h1>{val}</h1>
+  // </div>
+  // --------CONTROLLED COMPONENT-------------
+  // <div>
+  //   <h1>Controller Component</h1>
+  //   <input type="text" value={name} onChange={(event) => setName(event.target.value)} placeholder="Input name" />
+  //   <br />
+  //   <br />
+  //   <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Enter password" />
+  //   <br />
+  //   <br />
+  //   <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Enter email"/>
+  //   <br />
+  //   <br />
+  //   <button>Submit</button>
+
+  //   <br />  
+  //   <br />  
+  //   <button onClick={() => {setName(""), setPassword(""), setEmail("")}}>Clear</button>
+
+  //   <h3>{name}</h3>
+  //   <h3>{password}</h3>
+  //   <h3>{email}</h3>
+  // </div>
+  // ---------HANDLING CHECKBOX------------
+  // <div>
+  //   <h1>Handle Checkbox in React js</h1>
+  //   <Checkboxes />
+  // </div>
+  // )
+  // ----------HANDLING RADIO AND DROPDOWN------
+  const [gender, setGender] = useState('female');
+  const [city, setCity] = useState("delhi");
   return (
-    // <div>
-    // //   <h1>Multiple condition in React js</h1>
-    // //   <button onClick={() => setCount(count + 1)}>Counter</button>
-    // //   <br />
-    // //   <h1>{
-    // //     count !== 0 ? <>Condition {count}</> : "Condition 0"
-    // //   }
-    // //   </h1>
-    // </div>
-    // ------------MORE ABOUT PROPS--------------------
-    // <div>
-    // <h1>Props in React js</h1>
-    //   <Wrapper>
-    //     <h1>Hello Everyone</h1>
-    //   </Wrapper>
-    // </div>
-    // ---------GET INPUT FIELD VALUE-----------------------
-    // <div>
-    //   <h1>Get Input field Value</h1>
-    //   <input type="text" value={val}onChange={(event) => setVal(event.target.value)} placeholder="Input user name"/>
-    //   <button onClick={() => setVal("")}>Clear Value</button>
-    //   <h1>{val}</h1>
-    // </div>
-    // --------CONTROLLED COMPONENT-------------
-    // <div>
-    //   <h1>Controller Component</h1>
-    //   <input type="text" value={name} onChange={(event) => setName(event.target.value)} placeholder="Input name" />
-    //   <br />
-    //   <br />
-    //   <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Enter password" />
-    //   <br />
-    //   <br />
-    //   <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Enter email"/>
-    //   <br />
-    //   <br />
-    //   <button>Submit</button>
-
-    //   <br />  
-    //   <br />  
-    //   <button onClick={() => {setName(""), setPassword(""), setEmail("")}}>Clear</button>
-
-    //   <h3>{name}</h3>
-    //   <h3>{password}</h3>
-    //   <h3>{email}</h3>
-    // </div>
-    // ---------HANDLING CHECKBOX------------
     <div>
-      <h1>Handle Checkbox in React js</h1>
-      <Checkboxes />
+      <h1>Handle Radio and Dropdown</h1>
+      <h4>Select Gender</h4>
+      <input onChange={(event) => setGender(event.target.value)} checked={gender == 'male'} type="radio" name="gender" id="male" value={"male"}/>
+      <label htmlFor="male">Male</label>
+      <input onChange={(event) => setGender(event.target.value)} checked={gender == 'female'} type="radio" name="gender" id="female" value="female"/>
+      <label htmlFor="female">Female</label>
+      <br />
+      <h2>Selected Gender: {gender}</h2>
+      <h4>Select City:</h4>
+      <select onChange={(event) => setCity(event.target.value)} defaultValue={"delhi"}>
+        <option value="noida">Noida</option>
+        <option value="gurgaon">Gurgaon</option>
+        <option value="delhi">Delhi</option>
+      </select>
+
+      <h2>Selected City: {city}</h2>
     </div>
   )
 }
