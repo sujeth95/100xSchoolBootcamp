@@ -4,7 +4,7 @@ import Login, { Signup, userVar } from "./UserComponent";
 import { createElement, useState } from "react";
 import { Wrapper } from "./Wrapper";
 import Checkboxes from "../CheckBoxes";
-
+import User from "./User";
 
 function App() {
   // const [display, setDisplay] = useState(true);
@@ -131,8 +131,86 @@ function App() {
 
   // -----------LOOPS IN JSX WITH MAP FUNCTION----------
   // const userData = ['anil', 'Sam', 'peter', 'bruce'];
-  const CollegeData = ['IET', 'IIT', 'NIT'];
+  // const CollegeData = ['IET', 'IIT', 'NIT'];
 
+  // const userData = [
+  //   {
+  //     name: "Sujeet",
+  //     age: "23",
+  //     email: "sujeet@gmail.com",
+  //     id: 1
+  //   },
+  //   {
+  //     name: "Sam",
+  //     age: "34",
+  //     email: "sam@gmail.com",
+  //     id: 2
+  //   },
+  //   {
+  //     name: "Peter",
+  //     age: "20",
+  //     email: "peter@gmail.com",
+  //     id: 3
+  //   },
+  //   {
+  //     name: "Bruce",
+  //     age: "50",
+  //     email: "bruce@gmail.com",
+  //     id: 4
+  //   }
+  // ]
+
+
+  // return (
+  //   <div>
+  //     <h1>Loop in JSX with Map Function</h1>
+  //     <table border={"2"}>
+  //       <thead>
+  //         <tr>
+  //           <td>Id</td>
+  //           <td>Name</td>
+  //           <td>Email</td>
+  //           <td>Age</td>
+  //         </tr>
+  //       </thead>
+  //       <tbody>
+  //         {
+  //           userData.map((user) => (  //important
+  //             <tr key={user.id}>
+  //               <td>{user.id}</td>
+  //               <td>{user.name}</td>
+  //               <td>{user.email}</td>
+  //               <td>{user.age}</td>
+  //             </tr>
+  //           ))
+  //         }
+  //       </tbody>
+  //     </table>
+
+  //     <h1>Dummy Table</h1>
+  //     <table border={"2"}>
+  //       <thead>
+  //         <tr>
+  //           <td>Id</td>
+  //           <td>Name</td>
+  //           <td>Email</td>
+  //           <td>Age</td>
+  //         </tr>
+  //       </thead>
+  //       <tbody>
+  //         <tr>
+  //           <td>1</td>
+  //           <td>Sujeet</td>
+  //           <td>sujeet@gmail.com</td>
+  //           <td>22</td>
+  //         </tr>
+  //       </tbody>
+  //     </table>
+  //   </div>
+  // )
+
+  // ---------REUSE COMPONENT IN LOOP-----------
+  
   const userData = [
     {
       name: "Sujeet",
@@ -159,53 +237,16 @@ function App() {
       id: 4
     }
   ]
-
-
   return (
     <div>
-      <h1>Loop in JSX with Map Function</h1>
-      <table border={"2"}>
-        <thead>
-          <tr>
-            <td>Id</td>
-            <td>Name</td>
-            <td>Email</td>
-            <td>Age</td>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            userData.map((user) => (  //important
-              <tr key={user.id}>
-                <td>{user.id}</td>
-                <td>{user.name}</td>
-                <td>{user.email}</td>
-                <td>{user.age}</td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
-
-      <h1>Dummy Table</h1>
-      <table border={"2"}>
-        <thead>
-          <tr>
-            <td>Id</td>
-            <td>Name</td>
-            <td>Email</td>
-            <td>Age</td>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>1</td>
-            <td>Sujeet</td>
-            <td>sujeet@gmail.com</td>
-            <td>22</td>
-          </tr>
-        </tbody>
-      </table>
+      <h1>Reuse Component in Loop</h1>
+      {
+        userData.map((user) => (
+          <div key={user.id}>
+            <User data={user}/>
+          </div>
+        ))
+      }
     </div>
   )
 }
