@@ -5,6 +5,7 @@ import { createElement, useState } from "react";
 import { Wrapper } from "./Wrapper";
 import Checkboxes from "../CheckBoxes";
 import User from "./User";
+import Clock from "./Clock";
 
 function App() {
   // const [display, setDisplay] = useState(true);
@@ -210,43 +211,58 @@ function App() {
   // )
 
   // ---------REUSE COMPONENT IN LOOP-----------
-  
-  const userData = [
-    {
-      name: "Sujeet",
-      age: "23",
-      email: "sujeet@gmail.com",
-      id: 1
-    },
-    {
-      name: "Sam",
-      age: "34",
-      email: "sam@gmail.com",
-      id: 2
-    },
-    {
-      name: "Peter",
-      age: "20",
-      email: "peter@gmail.com",
-      id: 3
-    },
-    {
-      name: "Bruce",
-      age: "50",
-      email: "bruce@gmail.com",
-      id: 4
-    }
-  ]
+
+  // const userData = [
+  //   {
+  //     name: "Sujeet",
+  //     age: "23",
+  //     email: "sujeet@gmail.com",
+  //     id: 1
+  //   },
+  //   {
+  //     name: "Sam",
+  //     age: "34",
+  //     email: "sam@gmail.com",
+  //     id: 2
+  //   },
+  //   {
+  //     name: "Peter",
+  //     age: "20",
+  //     email: "peter@gmail.com",
+  //     id: 3
+  //   },
+  //   {
+  //     name: "Bruce",
+  //     age: "50",
+  //     email: "bruce@gmail.com",
+  //     id: 4
+  //   }
+  // ]
+  // return (
+  //   <div>
+  //     <h1>Reuse Component in Loop</h1>
+  //     {
+  //       userData.map((user) => (
+  //         <div key={user.id}>
+  //           <User data={user}/>
+  //         </div>
+  //       ))
+  //     }
+  //   </div>
+  // )
+
+  // ----------REACT JS TASK FOR PROPS-----------
+  const [color, setColor] = useState('orange');
   return (
     <div>
-      <h1>Reuse Component in Loop</h1>
-      {
-        userData.map((user) => (
-          <div key={user.id}>
-            <User data={user}/>
-          </div>
-        ))
-      }
+      <h1>Digital Clock in React js </h1>
+      <select onChange={(event) => setColor(event.target.value)}>
+        <option value={"red"}>Red</option>
+        <option value={"blue"}>Blue</option>
+        <option value={"green"}>Green</option>
+        <option value={"orange"}>Orange</option>
+      </select>
+      <Clock color={color}/>
     </div>
   )
 }
