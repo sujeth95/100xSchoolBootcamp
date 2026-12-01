@@ -1,7 +1,7 @@
 import DisplayToggle from "./Header";
 import ToDo from "./ToDo";
 import Login, { Signup, userVar } from "./UserComponent";
-import { createElement, useState } from "react";
+import { createElement, useEffect, useState } from "react";
 import { Wrapper } from "./Wrapper";
 import Checkboxes from "../CheckBoxes";
 import User from "./User";
@@ -268,85 +268,112 @@ function App() {
   // )
 
   // ----------------NESTED LOOPING-----------
-  const collegeData = [
-    {
-      name: "BITS Pilani",
-      city: "Pilani",
-      website: "www.bits-pilani.ac.in",
-      student: [
-        {
-          name: "Sujeet Oraon",
-          age: "22",
-          email: "sujeet@test.com"
-        },
-        {
-          name: "Peter",
-          age: "20",
-          email: "peter@test.com"
-        },
-        {
-          name: "Bruce",
-          age: "25",
-          email: "bruce@test.com"
-        }
-      ]
-    },
-    {
-      name: "IIT Delhi",
-      city: "Delhi",
-      website: "www.iitdelhi.com",
-      student: [
-        {
-          name: "Sujeet Oraon",
-          age: "22",
-          email: "sujeet@test.com"
-        },
-        {
-          name: "Peter",
-          age: "20",
-          email: "peter@test.com"
-        },
-        {
-          name: "Bruce",
-          age: "25",
-          email: "bruce@test.com"
-        }
-      ]
-    },
-    {
-      name: "KCIET Hisar",
-      city: "Hisar",
-      website: "www.kciet.com",
-      student: [
-        {
-          name: "Sujeet Oraon",
-          age: "22",
-          email: "sujeet@test.com"
-        },
-        {
-          name: "Peter",
-          age: "20",
-          email: "peter@test.com"
-        },
-        {
-          name: "Bruce",
-          age: "25",
-          email: "bruce@test.com"
-        }
-      ]
-    }
-  ]
+  // const collegeData = [
+  //   {
+  //     name: "BITS Pilani",
+  //     city: "Pilani",
+  //     website: "www.bits-pilani.ac.in",
+  //     student: [
+  //       {
+  //         name: "Sujeet Oraon",
+  //         age: "22",
+  //         email: "sujeet@test.com"
+  //       },
+  //       {
+  //         name: "Peter",
+  //         age: "20",
+  //         email: "peter@test.com"
+  //       },
+  //       {
+  //         name: "Bruce",
+  //         age: "25",
+  //         email: "bruce@test.com"
+  //       }
+  //     ]
+  //   },
+  //   {
+  //     name: "IIT Delhi",
+  //     city: "Delhi",
+  //     website: "www.iitdelhi.com",
+  //     student: [
+  //       {
+  //         name: "Sujeet Oraon",
+  //         age: "22",
+  //         email: "sujeet@test.com"
+  //       },
+  //       {
+  //         name: "Peter",
+  //         age: "20",
+  //         email: "peter@test.com"
+  //       },
+  //       {
+  //         name: "Bruce",
+  //         age: "25",
+  //         email: "bruce@test.com"
+  //       }
+  //     ]
+  //   },
+  //   {
+  //     name: "KCIET Hisar",
+  //     city: "Hisar",
+  //     website: "www.kciet.com",
+  //     student: [
+  //       {
+  //         name: "Sujeet Oraon",
+  //         age: "22",
+  //         email: "sujeet@test.com"
+  //       },
+  //       {
+  //         name: "Peter",
+  //         age: "20",
+  //         email: "peter@test.com"
+  //       },
+  //       {
+  //         name: "Bruce",
+  //         age: "25",
+  //         email: "bruce@test.com"
+  //       }
+  //     ]
+  //   }
+  // ]
 
+  // return (
+  //   <div>
+  //     <h1>Nested Looping with Component</h1>
+  //     {
+  //       collegeData.map((college, index) => (
+  //         <div key={index}>
+  //           <College college={college} />
+  //         </div>
+  //       ))
+  //     }
+  //   </div>
+  // )
+
+  // --------------USEEFFECT HOOKS---------
+  const [counter, setCounter] = useState(0);
+  const [data, setData] = useState(0);
+
+  function counterFunction() {
+    console.log(`Counter Function ${counter}`);
+  }
+
+  function callOnce(){
+    console.log("CallOnce function called");
+  }
+
+  useEffect(() => {
+    // callOnce();
+    counterFunction();
+  }, [counter])
+  
   return (
     <div>
-      <h1>Nested Looping with Component</h1>
-      {
-        collegeData.map((college, index) => (
-          <div key={index}>
-            <College college={college} />
-          </div>
-        ))
-      }
+      <h1>useEffect Hook</h1>
+      <button onClick={() => setCounter(counter + 1)}>Counter {counter}</button>
+      <br />
+      <br />
+      <button onClick={() => setData(data + 1)}>Data {data}</button>
     </div>
   )
 }
