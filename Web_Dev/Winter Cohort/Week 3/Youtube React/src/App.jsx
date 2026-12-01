@@ -6,6 +6,7 @@ import { Wrapper } from "./Wrapper";
 import Checkboxes from "../CheckBoxes";
 import User from "./User";
 import Clock from "./Clock";
+import College from "./College";
 
 function App() {
   // const [display, setDisplay] = useState(true);
@@ -252,17 +253,100 @@ function App() {
   // )
 
   // ----------REACT JS TASK FOR PROPS-----------
-  const [color, setColor] = useState('orange');
+  // const [color, setColor] = useState('orange');
+  // return (
+  //   <div>
+  //     <h1>Digital Clock in React js </h1>
+  //     <select onChange={(event) => setColor(event.target.value)}>
+  //       <option value={"red"}>Red</option>
+  //       <option value={"blue"}>Blue</option>
+  //       <option value={"green"}>Green</option>
+  //       <option value={"orange"}>Orange</option>
+  //     </select>
+  //     <Clock color={color}/>
+  //   </div>
+  // )
+
+  // ----------------NESTED LOOPING-----------
+  const collegeData = [
+    {
+      name: "BITS Pilani",
+      city: "Pilani",
+      website: "www.bits-pilani.ac.in",
+      student: [
+        {
+          name: "Sujeet Oraon",
+          age: "22",
+          email: "sujeet@test.com"
+        },
+        {
+          name: "Peter",
+          age: "20",
+          email: "peter@test.com"
+        },
+        {
+          name: "Bruce",
+          age: "25",
+          email: "bruce@test.com"
+        }
+      ]
+    },
+    {
+      name: "IIT Delhi",
+      city: "Delhi",
+      website: "www.iitdelhi.com",
+      student: [
+        {
+          name: "Sujeet Oraon",
+          age: "22",
+          email: "sujeet@test.com"
+        },
+        {
+          name: "Peter",
+          age: "20",
+          email: "peter@test.com"
+        },
+        {
+          name: "Bruce",
+          age: "25",
+          email: "bruce@test.com"
+        }
+      ]
+    },
+    {
+      name: "KCIET Hisar",
+      city: "Hisar",
+      website: "www.kciet.com",
+      student: [
+        {
+          name: "Sujeet Oraon",
+          age: "22",
+          email: "sujeet@test.com"
+        },
+        {
+          name: "Peter",
+          age: "20",
+          email: "peter@test.com"
+        },
+        {
+          name: "Bruce",
+          age: "25",
+          email: "bruce@test.com"
+        }
+      ]
+    }
+  ]
+
   return (
     <div>
-      <h1>Digital Clock in React js </h1>
-      <select onChange={(event) => setColor(event.target.value)}>
-        <option value={"red"}>Red</option>
-        <option value={"blue"}>Blue</option>
-        <option value={"green"}>Green</option>
-        <option value={"orange"}>Orange</option>
-      </select>
-      <Clock color={color}/>
+      <h1>Nested Looping with Component</h1>
+      {
+        collegeData.map((college, index) => (
+          <div key={index}>
+            <College college={college} />
+          </div>
+        ))
+      }
     </div>
   )
 }
