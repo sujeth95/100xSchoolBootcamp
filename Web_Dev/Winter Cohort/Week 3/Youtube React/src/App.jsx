@@ -7,6 +7,9 @@ import Checkboxes from "../CheckBoxes";
 import User from "./User";
 import Clock from "./Clock";
 import College from "./College";
+import Counter from "./Counter";
+import './css/style.css'
+import UserProfile from "./userProfile";
 
 function App() {
   // const [display, setDisplay] = useState(true);
@@ -49,11 +52,11 @@ function App() {
   //   </>
   // )
 
-  const [count, setCount] = useState(0);
-  const [val, setVal] = useState("");
-  const [name, setName] = useState("");
-  const [password, setPassword] = useState("");
-  const [email, setEmail] = useState("");
+  // const [count, setCount] = useState(0);
+  // const [val, setVal] = useState("");
+  // const [name, setName] = useState("");
+  // const [password, setPassword] = useState("");
+  // const [email, setEmail] = useState("");
 
   // return (
   // <div>
@@ -351,30 +354,139 @@ function App() {
   // )
 
   // --------------USEEFFECT HOOKS---------
-  const [counter, setCounter] = useState(0);
-  const [data, setData] = useState(0);
+  // const [counter, setCounter] = useState(0);
+  // const [data, setData] = useState(0);
 
-  function counterFunction() {
-    console.log(`Counter Function ${counter}`);
-  }
+  // function counterFunction() {
+  //   console.log(`Counter Function ${counter}`);
+  // }
 
-  function callOnce(){
-    console.log("CallOnce function called");
-  }
+  // function callOnce(){
+  //   console.log("CallOnce function called");
+  // }
 
-  useEffect(() => {
-    // callOnce();
-    counterFunction();
-  }, [counter])
-  
+  // useEffect(() => {
+  //   // callOnce();
+  //   counterFunction();
+  // }, [counter])
+
+  // return (
+  //   <div>
+  //     <h1>useEffect Hook</h1>
+  //     <button onClick={() => setCounter(counter + 1)}>Counter {counter}</button>
+  //     <br />
+  //     <br />
+  //     <button onClick={() => setData(data + 1)}>Data {data}</button>
+  //   </div>
+  // )
+
+  // ----------------HANDLE PROPS SIDE EFFECT WITH USEFFECT IN COMPONENT----------------
+  // const [count, setCount] = useState(0);
+  // const [data, setData] = useState(0);
+  // const [display, setDisplay] = useState(true);  //Used for unmounting component life cycle in react
+
+  // return (
+  //   <div>
+  //     {
+  //       display ? <Counter count={count} data={data} /> : null
+  //     }
+  //     <button onClick={() => { setCount(count + 1) }}>Counter</button>
+  //     <br />
+  //     <br />
+  //     <button onClick={() => { setData(data + 1) }}>Data</button>
+  //     <br />
+  //     <br />
+  //     <button onClick={() => setDisplay(!display)}>Toggle</button>
+  //   </div>
+  // )
+
+
+  // ----------EXTERNAL STYLE IN REACT JS----------------
+
+  // return (
+  //   <>
+  //     <h1 className="heading">External Style</h1>
+  //     <div className="container">
+  //       <div className="user-card">
+  //         <div>
+  //           <img className="img-style" src="https://images.pexels.com/photos/39686789/pexels-photo-39686789/free-photo-of-scenic-lake-eibsee-with-alpine-mountains-view.jpeg?cs=tinysrgb&dpr=1&w=500" />
+  //         </div>
+  //         <div className="text-wrap">
+  //           <h4>Sujeet Oraon</h4>
+  //           <p>Software Developer</p>
+  //         </div>
+  //       </div>
+  //       <div className="user-card">
+  //         <div>
+  //           <img className="img-style" src="https://images.pexels.com/photos/39686789/pexels-photo-39686789/free-photo-of-scenic-lake-eibsee-with-alpine-mountains-view.jpeg?cs=tinysrgb&dpr=1&w=500" />
+  //         </div>
+  //         <div className="text-wrap">
+  //           <h4>Sujeet Oraon</h4>
+  //           <p>Software Developer</p>
+  //         </div>
+  //       </div>
+  //       <div className="user-card">
+  //       <div>
+  //         <img className="img-style" src="https://images.pexels.com/photos/39686789/pexels-photo-39686789/free-photo-of-scenic-lake-eibsee-with-alpine-mountains-view.jpeg?cs=tinysrgb&dpr=1&w=500" />
+  //       </div>
+  //       <div className="text-wrap">
+  //         <h4>Sujeet Oraon</h4>
+  //         <p>Software Developer</p>
+  //       </div>
+  //     </div>
+  //     <div className="user-card">
+  //       <div>
+  //         <img className="img-style" src="https://images.pexels.com/photos/39686789/pexels-photo-39686789/free-photo-of-scenic-lake-eibsee-with-alpine-mountains-view.jpeg?cs=tinysrgb&dpr=1&w=500" />
+  //       </div>
+  //       <div className="text-wrap">
+  //         <h4>Sujeet Oraon</h4>
+  //         <p>Software Developer</p>
+  //       </div>
+  //     </div>
+  //     <div className="user-card">
+  //       <div>
+  //         <img className="img-style" src="https://images.pexels.com/photos/39686789/pexels-photo-39686789/free-photo-of-scenic-lake-eibsee-with-alpine-mountains-view.jpeg?cs=tinysrgb&dpr=1&w=500" />
+  //       </div>
+  //       <div className="text-wrap">
+  //         <h4>Sujeet Oraon</h4>
+  //         <p>Software Developer</p>
+  //       </div>
+  //     </div>
+  //     <div className="user-card">
+  //       <div>
+  //         <img className="img-style" src="https://images.pexels.com/photos/39686789/pexels-photo-39686789/free-photo-of-scenic-lake-eibsee-with-alpine-mountains-view.jpeg?cs=tinysrgb&dpr=1&w=500" />
+  //       </div>
+  //       <div className="text-wrap">
+  //         <h4>Sujeet Oraon</h4>
+  //         <p>Software Developer</p>
+  //       </div>
+  //     </div>
+  //     </div>
+  //   </>
+  // )
+
+  //---------------STYLE WITH CSS MODULES-------------------- 
   return (
-    <div>
-      <h1>useEffect Hook</h1>
-      <button onClick={() => setCounter(counter + 1)}>Counter {counter}</button>
-      <br />
-      <br />
-      <button onClick={() => setData(data + 1)}>Data {data}</button>
-    </div>
+    <>
+      <h1>Style with CSS Module in React JS</h1>
+      <div style={{display: "flex", flexWrap: "wrap"}}>
+        <UserProfile />
+        <UserProfile />
+        <UserProfile />
+        <UserProfile />
+        <UserProfile />
+        <UserProfile />
+        <UserProfile />
+        <UserProfile />
+        <UserProfile />
+        <UserProfile />
+        <UserProfile />
+        <UserProfile />
+        <UserProfile />
+        <UserProfile />
+        <UserProfile />
+      </div>
+    </>
   )
 }
 
