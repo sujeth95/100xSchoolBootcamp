@@ -11,6 +11,9 @@ import Counter from "./Counter";
 import './css/style.css'
 import UserProfile from "./userProfile";
 import styled from "styled-components";
+import { Button } from "react-bootstrap";
+import { Alert } from "react-bootstrap";
+import { useRef } from "react";
 
 function App() {
   // const [display, setDisplay] = useState(true);
@@ -491,40 +494,143 @@ function App() {
   // )
 
   // ----------STYLED COMPONENTS---------------
-  // const Heading = styled.h1`
-  //   color: red;
-  //   border: 1px solid green;
-  //   border-radius: 5px;
-  //   margin: 20px;
-  //   padding: 10px;
-  //   width: 200px;
+  // // const Heading = styled.h1`
+  // //   color: red;
+  // //   border: 1px solid green;
+  // //   border-radius: 5px;
+  // //   margin: 20px;
+  // //   padding: 10px;
+  // //   width: 200px;
+  // // `
+
+  // const Heading = styled.h1({
+  //   color: 'red',
+  //   border: '1px solid green',
+  //   borderRadius: '5px',
+  //   margin: '20px',
+  //   padding: '10px',
+  //   width: '250px'
+  // })
+
+  // const StyleBtn = styled.button`
+  // color: red;
+  // width: 130px;
+  // height: 40px;
+  // margin: 20px;
   // `
 
-  const Heading = styled.h1({
-    color: 'red',
-    border: '1px solid green',
-    borderRadius: '5px',
-    margin: '20px',
-    padding: '10px',
-    width: '250px'
-  })
+  // return (
+  //   <>
+  //     <h1>Styled Component with React js</h1>
+  //     <Heading>Hello Heading</Heading>
+  //     <Heading>Hello Heading 2</Heading>
+  //     <Heading>Hello Heading 3</Heading>
+  //     <StyleBtn>Button</StyleBtn>
+  //     <StyleBtn>Login</StyleBtn>
+  //     <StyleBtn>Signup</StyleBtn>
+  //   </>
+  // )
 
-  const StyleBtn = styled.button`
-  color: red;
-  width: 130px;
-  height: 40px;
-  margin: 20px;
-  `
+  // ----------ADD BOOTSTRAP IN REACT JS--------------
+  // return (
+  //   <>
+  //     <h1>Add Bootstrap in React js</h1>
+  //     <Button>Ok</Button>
+  //     <Alert variant="success">Hello, BT installed</Alert>
+
+  //     <Button onClick={() => alert('Bootstrap Button')} variant="danger">Bootstrap Button</Button>
+  //     <Button variant="success">Ok</Button>
+  //     <Button variant="warning">Ok</Button>
+  //     <button onClick={() => alert('Simple Button')}>Simple button</button>
+
+  //   </>
+  // )
+
+  // ------------------USEREF HOOK WITH REACT---------------
+  // const inputRef = useRef(null);
+  // const h1Ref = useRef(null);
+
+  // const inputHandler = () => {
+  //   console.log(inputRef);
+  //   inputRef.current.focus();
+  //   inputRef.current.style.color = 'red';
+  //   inputRef.current.placeholder = "Enter password";
+  //   inputRef.current.value = "123";
+  // }
+
+  // const toggleHandler = () => {
+  //   if (inputRef.current.style.display != 'none') {
+  //     inputRef.current.style.display = 'none'
+  //   } else {
+  //     inputRef.current.style.display = 'inline'
+  //   }
+  // }
+
+  // const h1handler = () => {
+  //   if (h1Ref.current.style.color != 'green') {
+  //     h1Ref.current.style.color = 'green';
+  //   } else {
+  //     h1Ref.current.style.color = null;
+  //   }
+  // }
+
+  // return (
+  //   <>
+  //     <h1>useRef</h1>
+  //     <button onClick={toggleHandler}>Toggle</button>
+
+  //     <input ref={inputRef} type="text" placeholder="Enter user name" />
+  //     <button onClick={inputHandler}>Focus on Input Field</button>
+
+  //     <h1 ref={h1Ref}>Code Step by Step</h1>
+  //     <button onClick={h1handler}>Handler</button>
+  //   </>
+  // )
+
+  // ---------------------UNCONTROLLED COMPONENT--------------------------
+  const userRef = useRef();
+  const passwordRef = useRef();
+  
+  const handleForm = (event) => {
+    event.preventDefault();
+    const user = document.querySelector("#user").value;
+    const password = document.querySelector('#password').value;
+    console.log(user, password);
+  }
+
+  const handleFormRef = (event) => {
+    event.preventDefault();
+    const user = userRef.current.value;
+    const password = passwordRef.current.value;
+    console.log("handleFormRef");
+    console.log(user);
+    console.log(password);
+  }
 
   return (
     <>
-      <h1>Styled Component with React js</h1>
-      <Heading>Hello Heading</Heading>
-      <Heading>Hello Heading 2</Heading>
-      <Heading>Hello Heading 3</Heading>
-      <StyleBtn>Button</StyleBtn>
-      <StyleBtn>Login</StyleBtn>
-      <StyleBtn>Signup</StyleBtn>
+      <h1>Uncontrolled Component</h1>
+      <form action="" method="post" onSubmit={handleForm}>
+        <input id="user" type="text" placeholder="Enter username" />
+        <br />
+        <br />
+        <input id="password" type="password" placeholder="Enter password" />
+        <br />
+        <br />
+        <button>Submit</button>
+      </form>
+
+      <hr />
+      <h1>Uncontrolled Component with useRef</h1>
+      <form action="" method="post" onSubmit={handleFormRef}>
+        <input ref={userRef} id="userRef" type="text" placeholder="Enter username" />
+        <br />
+        <br />
+        <input ref={passwordRef} id="passwordRef" type="password" placeholder="Enter password" />
+        <br />
+        <br />
+        <button>Submit with Ref</button>
+      </form>
     </>
   )
 }
