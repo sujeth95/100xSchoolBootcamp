@@ -1,7 +1,7 @@
 import DisplayToggle from "./Header";
 import ToDo from "./ToDo";
 import Login, { Signup, userVar } from "./UserComponent";
-import { createElement, useEffect, useState } from "react";
+import { createElement, useEffect, useState, useTransition } from "react";
 import { Wrapper } from "./Wrapper";
 import Checkboxes from "../CheckBoxes";
 import User from "./User";
@@ -14,6 +14,10 @@ import styled from "styled-components";
 import { Button } from "react-bootstrap";
 import { Alert } from "react-bootstrap";
 import { useRef } from "react";
+import { UserPassFunction } from "./UserPassFunction";
+import { UserForwarRef } from "./UserForwardRef"
+import { useFormState } from "react-dom";
+import { useFormStatus } from "react-dom";
 
 function App() {
   // const [display, setDisplay] = useState(true);
@@ -588,51 +592,200 @@ function App() {
   // )
 
   // ---------------------UNCONTROLLED COMPONENT--------------------------
-  const userRef = useRef();
-  const passwordRef = useRef();
-  
-  const handleForm = (event) => {
-    event.preventDefault();
-    const user = document.querySelector("#user").value;
-    const password = document.querySelector('#password').value;
-    console.log(user, password);
+  // const userRef = useRef();
+  // const passwordRef = useRef();
+
+  // const handleForm = (event) => {
+  //   event.preventDefault();
+  //   const user = document.querySelector("#user").value;
+  //   const password = document.querySelector('#password').value;
+  //   console.log(user, password);
+  // }
+
+  // const handleFormRef = (event) => {
+  //   event.preventDefault();
+  //   const user = userRef.current.value;
+  //   const password = passwordRef.current.value;
+  //   console.log("handleFormRef");
+  //   console.log(user);
+  //   console.log(password);
+  // }
+
+  // return (
+  //   <>
+  //     <h1>Uncontrolled Component</h1>
+  //     <form action="" method="post" onSubmit={handleForm}>
+  //       <input id="user" type="text" placeholder="Enter username" />
+  //       <br />
+  //       <br />
+  //       <input id="password" type="password" placeholder="Enter password" />
+  //       <br />
+  //       <br />
+  //       <button>Submit</button>
+  //     </form>
+
+  //     <hr />
+  //     <h1>Uncontrolled Component with useRef</h1>
+  //     <form action="" method="post" onSubmit={handleFormRef}>
+  //       <input ref={userRef} id="userRef" type="text" placeholder="Enter username" />
+  //       <br />
+  //       <br />
+  //       <input ref={passwordRef} id="passwordRef" type="password" placeholder="Enter password" />
+  //       <br />
+  //       <br />
+  //       <button>Submit with Ref</button>
+  //     </form>
+  //   </>
+  // )
+
+  // ------------------PASS FUNCTION IN COMPONENT AS PROPS-----------------
+  // // FIRST PART OF THE TOPIC
+  // // return (
+  // //   <>
+  // //     <UserPassFunction />
+  // //     <br />
+  // //     <UserPassFunction />
+  // //   </>
+  // // )
+
+  // // SECOND PART OF THE TOPIC
+  // const displayName = (name) => {
+  //   alert(name);
+  // }
+
+  // const getUser = () => {
+  //   alert("get user function call");
+  // }
+  // return (
+  //   <>
+  //     <h1>Call Parent component function from child component</h1>
+  //     <UserPassFunction displayName={displayName} name="Sujeet" getUser={getUser} />
+  //     <UserPassFunction displayName={displayName} name="Ram" getUser={getUser} />
+  //     <UserPassFunction displayName={displayName} name="Albert" getUser={getUser} />
+  //     <UserPassFunction displayName={displayName} name="Elwin" getUser={getUser} />
+  //   </>
+  // )
+
+  // --------------FORWARDREF IN REACT---------------
+  // const inputRef = useRef(null);
+
+  // const updateInput = () => {
+  //   inputRef.current.style.color = "red";
+  //   inputRef.current.value = 1000;
+  //   inputRef.current.focus();
+  // }
+
+  // return (
+  //   <>
+  //     <h1>Forward Ref</h1>
+  //     <UserForwarRef ref={inputRef} />
+  //     <button onClick={updateInput}>Update Input field</button>
+  //   </>
+  // )
+
+  // -------------USEFORM STATUS HOOK IN REACT JS--------------
+  // const handleSubmit = async () => {
+  //   await new Promise((res) => setTimeout(res, 2000));
+  //   console.log("submit");
+  // }
+
+  // function CustomerForm() {
+  //   const { pending } = useFormStatus();
+  //   console.log(pending);
+
+  //   return (
+  //     <div>
+  //       <input type="text" placeholder="Enter Name" />
+  //       <br />
+  //       <br />
+  //       <input type="password" placeholder="Enter Password" />
+  //       <br />
+  //       <br />
+  //       <button disabled={pending}>{pending ? "Submitting..." : "Submit"}</button>
+  //     </div>
+  //   )
+  // }
+
+  // return (
+  //   <div>
+  //     <h1>useFormStatus Hook in React js 19</h1>
+  //     <form action={handleSubmit}>
+  //       <CustomerForm />
+  //     </form>
+  //   </div>
+  // )
+
+  // -----------USETRANSITION HOOK IN REACT----------------
+  // const [pending, setPending] = useState(false);
+
+  // --Using useState hook instead of useTransition--
+  // const handleButton = async () => {
+  //   setPending(true);
+
+  //   await new Promise((res) => {
+  //     setTimeout(res, 2000)
+  //   })
+  //   setPending(false);
+  // }
+
+  // -- Using useTransition--
+  // const [pending, startTransition] = useTransition();
+  // // NOTE: By default pending have a false value.
+  // const handleButton = () => {
+
+  //   // NOTE: In React 18 async was not support in startTransition
+  //   startTransition(async () => {
+  //     await new Promise((res) => {
+  //       setTimeout(res, 2000)
+  //     })
+  //   })
+
+  // }
+
+  // return (
+  //   <div>
+  //     <h1>useTransition Hook in React js 19</h1>
+  //     {/*-- Using useState instead of useTransition --*/}
+  //     {/* <button disabled={pending} onClick={handleButton}>Click</button> */}
+
+  //     {/* -- Using useTransition */}
+  //     {
+  //       pending ?
+  //         <img style={{ width: "100px" }} src="https://imgs.search.brave.com/R9hCN21xmfSVK_4afmiyRJd_eS1O3Nxq6YICauau5-I/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS50ZW5vci5jb20v/eWZhRmNzWUJncU1B/QUFBbS9sb2FkaW5n/LWdpZi53ZWJw" /> :
+  //         null
+  //     }
+  //     <button disabled={pending} onClick={handleButton}>Click</button>
+  //   </div>
+  // )
+
+  // --------------DERIVED STATE IN REACT JS-----------------
+  const [users, setUsers] = useState([]);
+  const [user, setUser] = useState('');
+
+  const handleAddUsers = () => {
+    setUsers([...users, user])
   }
 
-  const handleFormRef = (event) => {
-    event.preventDefault();
-    const user = userRef.current.value;
-    const password = passwordRef.current.value;
-    console.log("handleFormRef");
-    console.log(user);
-    console.log(password);
-  }
+  const total = users.length;
+  const last = users[users.length - 1];
+  const unique = [...new Set(users)].length; //to find the number of unique users in the array.
+  console.log([...new Set(users)]);
 
   return (
-    <>
-      <h1>Uncontrolled Component</h1>
-      <form action="" method="post" onSubmit={handleForm}>
-        <input id="user" type="text" placeholder="Enter username" />
-        <br />
-        <br />
-        <input id="password" type="password" placeholder="Enter password" />
-        <br />
-        <br />
-        <button>Submit</button>
-      </form>
+    <div>
+      <h2>Total User: {total}</h2>
+      <h2>Last User: {last} </h2>
+      <h2>Unique Total User: {unique}</h2>
+      <input onChange={(event) => setUser(event.target.value)} type="text" placeholder="Add new user" />
+      <button onClick={handleAddUsers}>Add User</button>
 
-      <hr />
-      <h1>Uncontrolled Component with useRef</h1>
-      <form action="" method="post" onSubmit={handleFormRef}>
-        <input ref={userRef} id="userRef" type="text" placeholder="Enter username" />
-        <br />
-        <br />
-        <input ref={passwordRef} id="passwordRef" type="password" placeholder="Enter password" />
-        <br />
-        <br />
-        <button>Submit with Ref</button>
-      </form>
-    </>
-  )
+      {
+        users.map((item, index) => (
+          <h4 key={index}>{item}</h4>
+        ))
+      }
+    </div>
+  );
 }
 
 export default App; 
