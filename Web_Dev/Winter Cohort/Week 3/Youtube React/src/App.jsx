@@ -10,6 +10,7 @@ import College from "./College";
 import Counter from "./Counter";
 import './css/style.css'
 import UserProfile from "./userProfile";
+import styled from "styled-components";
 
 function App() {
   // const [display, setDisplay] = useState(true);
@@ -466,26 +467,64 @@ function App() {
   // )
 
   //---------------STYLE WITH CSS MODULES-------------------- 
+  // return (
+  //   <>
+  //     <h1>Style with CSS Module in React JS</h1>
+  //     <div style={{display: "flex", flexWrap: "wrap"}}>
+  //       <UserProfile />
+  //       <UserProfile />
+  //       <UserProfile />
+  //       <UserProfile />
+  //       <UserProfile />
+  //       <UserProfile />
+  //       <UserProfile />
+  //       <UserProfile />
+  //       <UserProfile />
+  //       <UserProfile />
+  //       <UserProfile />
+  //       <UserProfile />
+  //       <UserProfile />
+  //       <UserProfile />
+  //       <UserProfile />
+  //     </div>
+  //   </>
+  // )
+
+  // ----------STYLED COMPONENTS---------------
+  // const Heading = styled.h1`
+  //   color: red;
+  //   border: 1px solid green;
+  //   border-radius: 5px;
+  //   margin: 20px;
+  //   padding: 10px;
+  //   width: 200px;
+  // `
+
+  const Heading = styled.h1({
+    color: 'red',
+    border: '1px solid green',
+    borderRadius: '5px',
+    margin: '20px',
+    padding: '10px',
+    width: '250px'
+  })
+
+  const StyleBtn = styled.button`
+  color: red;
+  width: 130px;
+  height: 40px;
+  margin: 20px;
+  `
+
   return (
     <>
-      <h1>Style with CSS Module in React JS</h1>
-      <div style={{display: "flex", flexWrap: "wrap"}}>
-        <UserProfile />
-        <UserProfile />
-        <UserProfile />
-        <UserProfile />
-        <UserProfile />
-        <UserProfile />
-        <UserProfile />
-        <UserProfile />
-        <UserProfile />
-        <UserProfile />
-        <UserProfile />
-        <UserProfile />
-        <UserProfile />
-        <UserProfile />
-        <UserProfile />
-      </div>
+      <h1>Styled Component with React js</h1>
+      <Heading>Hello Heading</Heading>
+      <Heading>Hello Heading 2</Heading>
+      <Heading>Hello Heading 3</Heading>
+      <StyleBtn>Button</StyleBtn>
+      <StyleBtn>Login</StyleBtn>
+      <StyleBtn>Signup</StyleBtn>
     </>
   )
 }
