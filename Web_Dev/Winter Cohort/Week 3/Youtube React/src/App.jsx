@@ -13,11 +13,13 @@ import UserProfile from "./userProfile";
 import styled from "styled-components";
 import { Button } from "react-bootstrap";
 import { Alert } from "react-bootstrap";
-import { useRef } from "react";
+import { useRef, useActionState } from "react";
 import { UserPassFunction } from "./UserPassFunction";
 import { UserForwarRef } from "./UserForwardRef"
 import { useFormState } from "react-dom";
 import { useFormStatus } from "react-dom";
+import AddUser from "./AddUser";
+import DisplayUser from "./DisplayUser";
 
 function App() {
   // const [display, setDisplay] = useState(true);
@@ -759,33 +761,135 @@ function App() {
   // )
 
   // --------------DERIVED STATE IN REACT JS-----------------
-  const [users, setUsers] = useState([]);
-  const [user, setUser] = useState('');
+  // const [users, setUsers] = useState([]);
+  // const [user, setUser] = useState('');
 
-  const handleAddUsers = () => {
-    setUsers([...users, user])
+  // const handleAddUsers = () => {
+  //   setUsers([...users, user])
+  // }
+
+  // const total = users.length;
+  // const last = users[users.length - 1];
+  // const unique = [...new Set(users)].length; //to find the number of unique users in the array.
+  // console.log([...new Set(users)]);
+
+  // return (
+  //   <div>
+  //     <h2>Total User: {total}</h2>
+  //     <h2>Last User: {last} </h2>
+  //     <h2>Unique Total User: {unique}</h2>
+  //     <input onChange={(event) => setUser(event.target.value)} type="text" placeholder="Add new user" />
+  //     <button onClick={handleAddUsers}>Add User</button>
+
+  //     {
+  //       users.map((item, index) => (
+  //         <h4 key={index}>{item}</h4>
+  //       ))
+  //     }
+  //   </div>
+  // );
+
+  // --------LIFTING STATE UP IN REACT JS-----------
+  // const [user, setUser] = useState('')
+
+  // return (
+  //   <div>
+  //     <AddUser setUser={setUser}/>
+  //     <DisplayUser user={user}/>
+  //   </div>
+  // )
+
+  // --------UPDATING OBJECTS IN STATE-------------
+  // const [name, setName] = useState('Anil')
+
+  // const [data, setData] = useState({
+  //   name: 'Sujeet',
+  //   address: {
+  //     city: "Delhi",
+  //     country: "India"
+  //   }
+  // })
+
+  // const handleName = (val) => {
+  //   data.name = val;
+  //   console.log(data);
+
+  //   // setData(data) //This has the same reference so there will be no change in the web page
+  //   setData({ ...data }) //The spread operator creates a new object replacing the last object, the changes will be shown in the web page.
+  // }
+
+  // const handleCity = (city) => {
+  //   data.address.city = city;
+  //   console.log(data);
+
+  //   setData({ ...data, address:{...data.address, city} });
+  // }
+
+  // return (
+  //   <div>
+  //     <h1>Updating Objects in State</h1>
+  //     {/* <button onClick={handleName}>Update Name</button> */}
+
+  //     <input type="text" placeholder="Update name" onChange={(event) => handleName(event.target.value)} />
+  //     <input type="text" placeholder="Upate city" onChange={(event) => handleCity(event.target.value)} />
+  //     <h2>Name: {data.name}</h2>
+  //     <h2>City: {data.address.city}</h2>
+  //     <h2>Country: {data.address.country}</h2>
+  //   </div>
+  // )
+
+  // ------UPDATING ARRAY IN STATE--------------
+  // const [name, setName] = useState('Sujeet');
+  const [data, setData] = useState([
+    'anil', 'sam', 'peter'
+  ])
+
+  const [dataDetails, setDataDetails] = useState([
+    { name: 'anil', age: 29 },
+    { name: 'sam', age: 25 },
+    { name: 'peter', age: 33 }
+  ])
+
+  const handleUser = (name) => {
+    data[data.length - 1] = name;
+    // setData(data)  //NOTE: When we try to update an array or object in a state, we need to add a new copy otherwise they have same address coz of the reference
+    setData([...data]);
   }
 
-  const total = users.length;
-  const last = users[users.length - 1];
-  const unique = [...new Set(users)].length; //to find the number of unique users in the array.
-  console.log([...new Set(users)]);
+  const handleAge = (age) => {
+    dataDetails[dataDetails.length - 1].age = age;
+
+    setDataDetails([...dataDetails]);
+  }
+
+  const handleDetailedName = (detailName) => {
+    dataDetails[dataDetails.length - 1].name = detailName;
+    setDataDetails([...dataDetails]);
+  }
 
   return (
     <div>
-      <h2>Total User: {total}</h2>
-      <h2>Last User: {last} </h2>
-      <h2>Unique Total User: {unique}</h2>
-      <input onChange={(event) => setUser(event.target.value)} type="text" placeholder="Add new user" />
-      <button onClick={handleAddUsers}>Add User</button>
+      <h1>Updating Array in State</h1>
+      <input type="text" placeholder="Enter last user name" onChange={(e) => handleUser(e.target.value)} />
+      {
+        data.map((item, index) => (
+          <h3 key={index}>{item}</h3>
+        ))
+      }
+      <hr />
+      <input type="text" placeholder="Enter last user age" onChange={(e) => handleAge(e.target.value)} />
+      <br />
+      <input type="text" placeholder="Enter last user name" onChange={(e) => handleDetailedName(e.target.value)} />
 
       {
-        users.map((item, index) => (
-          <h4 key={index}>{item}</h4>
+        dataDetails.map((item, index) => (
+          <h4 key={index}>{item.name}, {item.age}</h4>
         ))
       }
     </div>
-  );
+  )
+
+  
 }
 
 export default App; 
