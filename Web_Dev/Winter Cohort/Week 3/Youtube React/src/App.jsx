@@ -1,7 +1,7 @@
 import DisplayToggle from "./Header";
 import ToDo from "./ToDo";
 import Login, { Signup, userVar } from "./UserComponent";
-import { createElement, useEffect, useState, useTransition } from "react";
+import { createElement, Fragment, useEffect, useState, useTransition } from "react";
 import { Wrapper } from "./Wrapper";
 import Checkboxes from "../CheckBoxes";
 import User from "./User";
@@ -13,13 +13,14 @@ import UserProfile from "./userProfile";
 import styled from "styled-components";
 import { Button } from "react-bootstrap";
 import { Alert } from "react-bootstrap";
-import { useRef, useActionState } from "react";
+import { useRef, useActionState, useId } from "react";
 import { UserPassFunction } from "./UserPassFunction";
 import { UserForwarRef } from "./UserForwardRef"
 import { useFormState } from "react-dom";
 import { useFormStatus } from "react-dom";
 import AddUser from "./AddUser";
 import DisplayUser from "./DisplayUser";
+import { UserForm } from "./UserForm";
 
 function App() {
   // const [display, setDisplay] = useState(true);
@@ -839,57 +840,122 @@ function App() {
   // )
 
   // ------UPDATING ARRAY IN STATE--------------
-  // const [name, setName] = useState('Sujeet');
-  const [data, setData] = useState([
-    'anil', 'sam', 'peter'
-  ])
+  // // const [name, setName] = useState('Sujeet');
+  // const [data, setData] = useState([
+  //   'anil', 'sam', 'peter'
+  // ])
 
-  const [dataDetails, setDataDetails] = useState([
-    { name: 'anil', age: 29 },
-    { name: 'sam', age: 25 },
-    { name: 'peter', age: 33 }
-  ])
+  // const [dataDetails, setDataDetails] = useState([
+  //   { name: 'anil', age: 29 },
+  //   { name: 'sam', age: 25 },
+  //   { name: 'peter', age: 33 }
+  // ])
 
-  const handleUser = (name) => {
-    data[data.length - 1] = name;
-    // setData(data)  //NOTE: When we try to update an array or object in a state, we need to add a new copy otherwise they have same address coz of the reference
-    setData([...data]);
-  }
+  // const handleUser = (name) => {
+  //   data[data.length - 1] = name;
+  //   // setData(data)  //NOTE: When we try to update an array or object in a state, we need to add a new copy otherwise they have same address coz of the reference
+  //   setData([...data]);
+  // }
 
-  const handleAge = (age) => {
-    dataDetails[dataDetails.length - 1].age = age;
+  // const handleAge = (age) => {
+  //   dataDetails[dataDetails.length - 1].age = age;
 
-    setDataDetails([...dataDetails]);
-  }
+  //   setDataDetails([...dataDetails]);
+  // }
 
-  const handleDetailedName = (detailName) => {
-    dataDetails[dataDetails.length - 1].name = detailName;
-    setDataDetails([...dataDetails]);
-  }
+  // const handleDetailedName = (detailName) => {
+  //   dataDetails[dataDetails.length - 1].name = detailName;
+  //   setDataDetails([...dataDetails]);
+  // }
 
+  // return (
+  //   <div>
+  //     <h1>Updating Array in State</h1>
+  //     <input type="text" placeholder="Enter last user name" onChange={(e) => handleUser(e.target.value)} />
+  //     {
+  //       data.map((item, index) => (
+  //         <h3 key={index}>{item}</h3>
+  //       ))
+  //     }
+  //     <hr />
+  //     <input type="text" placeholder="Enter last user age" onChange={(e) => handleAge(e.target.value)} />
+  //     <br />
+  //     <input type="text" placeholder="Enter last user name" onChange={(e) => handleDetailedName(e.target.value)} />
+
+  //     {
+  //       dataDetails.map((item, index) => (
+  //         <h4 key={index}>{item.name}, {item.age}</h4>
+  //       ))
+  //     }
+  //   </div>
+  // )
+
+  // --------USEACTIONSTATE HOOK--------------
+  // const handleSubmit = async (previousData, formData) => {
+  //   let name = formData.get('name');
+  //   let password = formData.get('password');
+
+  //   await new Promise((res) => {
+  //     setTimeout(res, 2000)
+  //   })
+
+  //   // console.log("handleSubmit called");
+  //   // console.log(name);
+  //   // console.log(password);
+
+  //   if (name && password) {
+  //     return { message: "Data Submitted", name, password }
+  //   } else {
+  //     return { error: "Failed to Submit. Enter proper data" }
+  //   }
+
+  // }
+
+  // const [data, action, pending] = useActionState(handleSubmit, undefined)  //NOTE: undefined is the initial value.
+  // // console.log(data);
+
+  // return (
+  //   <div>
+  //     <h1>useActionState Hook in React js</h1>
+  //     <form action={action}>
+  //       <input defaultValue={data?.name} type="text" placeholder="Enter name" name="name" />
+  //       <br />
+  //       <br />
+  //       <input defaultValue={data?.password} type="password" placeholder="Enter password" name="password" />
+  //       <br />
+  //       <br />
+  //       <button disabled={pending}>{pending ? "Submitting..." : "Submit Data"}</button>
+  //       <br />
+
+  //     </form>
+  //     {
+  //       data?.error && <span style={{ color: 'red' }}>{data?.error}</span>
+  //     }
+  //     {
+  //       data?.message && <span style={{ color: 'green' }}>{data?.message}</span>
+  //     }
+
+  //     <h3>Name: {data?.name}</h3>
+  //     <h3>Password: {data?.password}</h3>
+  //   </div>
+  // )
+
+  // ----------USEID HOOK----------------
+
+  // return (
+  //   <div>
+  //     <UserForm />
+  //     <UserForm />
+  //   </div>
+  // )
+
+  // -------FRAGMENT IN REACT JS--------
   return (
-    <div>
-      <h1>Updating Array in State</h1>
-      <input type="text" placeholder="Enter last user name" onChange={(e) => handleUser(e.target.value)} />
-      {
-        data.map((item, index) => (
-          <h3 key={index}>{item}</h3>
-        ))
-      }
-      <hr />
-      <input type="text" placeholder="Enter last user age" onChange={(e) => handleAge(e.target.value)} />
-      <br />
-      <input type="text" placeholder="Enter last user name" onChange={(e) => handleDetailedName(e.target.value)} />
-
-      {
-        dataDetails.map((item, index) => (
-          <h4 key={index}>{item.name}, {item.age}</h4>
-        ))
-      }
-    </div>
+    <Fragment>
+      <h1>Fragment in React js</h1>  //This is also a type of object and in JS you cannot return two objects at a time.
+    </Fragment>
   )
-
-  
 }
+
 
 export default App; 
