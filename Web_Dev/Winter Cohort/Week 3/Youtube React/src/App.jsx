@@ -21,6 +21,8 @@ import { useFormStatus } from "react-dom";
 import AddUser from "./AddUser";
 import DisplayUser from "./DisplayUser";
 import { UserForm } from "./UserForm";
+import useToggle from "./useToggle";
+import CollegeContext from "./CollegeContext";
 
 function App() {
   // const [display, setDisplay] = useState(true);
@@ -950,10 +952,33 @@ function App() {
   // )
 
   // -------FRAGMENT IN REACT JS--------
+  // return (
+  //   <Fragment>
+  //     <h1>Fragment in React js</h1>  //This is also a type of object and in JS you cannot return two objects at a time.
+  //   </Fragment>
+  // )
+
+  // ---------MAKE CUSTOM HOOK------------
+  // const [value, toggleValue] = useToggle(true)
+
+  // return (
+  //   <div>
+  //     <button onClick={toggleValue}>Toggle Heading</button>
+  //     <button onClick={() => toggleValue(false)}>Hide Heading</button>
+  //     <button onClick={() => toggleValue(true)}>Show Heading</button>
+  //     {
+  //       value ? <h1>Custom Hooks in React js</h1> : null
+  //     }
+  //   </div>
+  // )
+
+  // ---------CONTEXT API-----------------
+  let styling = { backgroundColor: "yellow", padding: "10px" }
   return (
-    <Fragment>
-      <h1>Fragment in React js</h1>  //This is also a type of object and in JS you cannot return two objects at a time.
-    </Fragment>
+    <div style={styling}>
+      <h1>Context API</h1>
+      <CollegeContext styling={styling} />
+    </div>
   )
 }
 
