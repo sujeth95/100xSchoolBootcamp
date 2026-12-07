@@ -24,6 +24,7 @@ import { UserForm } from "./UserForm";
 import useToggle from "./useToggle";
 import CollegeContext from "./CollegeContext";
 import { SubjectContextComponent } from "./ContextData";
+import { BrowserRouter, Routes, Route, Link } from "react-router";
 
 function App() {
   // const [display, setDisplay] = useState(true);
@@ -974,23 +975,39 @@ function App() {
   // )
 
   // ---------CONTEXT API-----------------
-  let styling = { backgroundColor: "yellow", padding: 10 }
+  // let styling = { backgroundColor: "yellow", padding: 10 }
 
-  const [subject, setSubject] = useState("")
+  // const [subject, setSubject] = useState("")
 
+  // return (
+  //   <div style={styling}>
+  //     <SubjectContextComponent.Provider value={subject}>
+  //       <select value={subject} onChange={(event) => setSubject(event.target.value)}>
+  //         <option value="">Select Subject</option>
+  //         <option value="Maths">Maths</option>
+  //         <option value="History">History</option>
+  //         <option value="English">English</option>
+  //       </select>
+  //       <button onClick={() => setSubject('')}>Clear Subject</button>
+  //       <h1>Context API</h1>
+  //       <CollegeContext styling={styling} />
+  //     </SubjectContextComponent.Provider>
+  //   </div>
+  // )
+
+  // ---------REACT ROUTER 7--------------
   return (
-    <div style={styling}>
-      <SubjectContextComponent.Provider value={subject}>
-        <select value={subject} onChange={(event) => setSubject(event.target.value)}>
-          <option value="">Select Subject</option>
-          <option value="Maths">Maths</option>
-          <option value="History">History</option>
-          <option value="English">English</option>
-        </select>
-        <button onClick={() => setSubject('')}>Clear Subject</button>
-        <h1>Context API</h1>
-        <CollegeContext styling={styling} />
-      </SubjectContextComponent.Provider>
+    <div>
+      <BrowserRouter>
+      <Link to="/">Home</Link>
+      <Link to="/about">About</Link>
+      <Link to="/contact">Home</Link>
+        <Routes>
+          <Route path="/" element={<h1>Home</h1>}/>
+          <Route path="/about" element={<h1>About</h1>}/>
+          <Route path="/contact" element={<h1>Contact</h1>}/>
+        </Routes>
+      </BrowserRouter>
     </div>
   )
 }
