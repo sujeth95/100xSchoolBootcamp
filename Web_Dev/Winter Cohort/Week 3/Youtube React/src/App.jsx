@@ -23,6 +23,7 @@ import DisplayUser from "./DisplayUser";
 import { UserForm } from "./UserForm";
 import useToggle from "./useToggle";
 import CollegeContext from "./CollegeContext";
+import { SubjectContextComponent } from "./ContextData";
 
 function App() {
   // const [display, setDisplay] = useState(true);
@@ -973,11 +974,23 @@ function App() {
   // )
 
   // ---------CONTEXT API-----------------
-  let styling = { backgroundColor: "yellow", padding: "10px" }
+  let styling = { backgroundColor: "yellow", padding: 10 }
+
+  const [subject, setSubject] = useState("")
+
   return (
     <div style={styling}>
-      <h1>Context API</h1>
-      <CollegeContext styling={styling} />
+      <SubjectContextComponent.Provider value={subject}>
+        <select value={subject} onChange={(event) => setSubject(event.target.value)}>
+          <option value="">Select Subject</option>
+          <option value="Maths">Maths</option>
+          <option value="History">History</option>
+          <option value="English">English</option>
+        </select>
+        <button onClick={() => setSubject('')}>Clear Subject</button>
+        <h1>Context API</h1>
+        <CollegeContext styling={styling} />
+      </SubjectContextComponent.Provider>
     </div>
   )
 }
