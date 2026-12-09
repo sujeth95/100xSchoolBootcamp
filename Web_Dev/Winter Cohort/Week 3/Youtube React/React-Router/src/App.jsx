@@ -8,6 +8,8 @@ import College from "./College"
 import Student from "./Student"
 import Department from "./Department"
 import Details from "./Details"
+import UserList from "./UserList"
+import UserDetail from "./UserDetails"
 
 function App() {
   return (
@@ -15,17 +17,20 @@ function App() {
       <Routes>
         <Route element={<NavBar />}>
           <Route path="/" element={<Home />} />
+          <Route path="/users" element={<UserList />} />
+          <Route path="/users/:id" element={<UserDetail />} />
+
           <Route path="/about" element={<About />} />
           <Route path="/login" element={<Login />} />
         </Route>
 
-        {/* <Route path="/*" element={<PageNotFound />} /> */}
         <Route path="/college" element={<College />}>
           <Route index element={<Student />} />
           <Route path="department" element={<Department />} />
           <Route path="details" element={<Details />} />
         </Route>
-        <Route path="/*" element={<Navigate to={"/login"} />} />
+        {/* <Route path="/*" element={<PageNotFound />} /> */}
+        <Route path="/*" element={<Navigate to={"/"} />} />
 
       </Routes>
     </>
