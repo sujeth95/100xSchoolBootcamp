@@ -17,8 +17,8 @@ function App() {
       <Routes>
         <Route element={<NavBar />}>
           <Route path="/" element={<Home />} />
-          <Route path="/users" element={<UserList />} />
-          <Route path="/users/:id" element={<UserDetail />} />
+          <Route path="/users/list?" element={<UserList />} />
+          <Route path="/users/:id/:name?" element={<UserDetail />} />
 
           <Route path="/about" element={<About />} />
           <Route path="/login" element={<Login />} />

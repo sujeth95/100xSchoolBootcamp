@@ -1,28 +1,31 @@
-import { Link, Outlet } from "react-router";
+import { NavLink, Outlet } from "react-router";
 import './header.css'
 export default function NavBar() {
     return (
         <div>
             <div className="header">
                 <div>
-                    <Link className="link" to="/"><h2>Logo</h2></Link>
+                    <NavLink className="link" to="/"><h2>Logo</h2></NavLink>
                 </div>
                 <div>
                     <ul>
                         <li>
-                            <Link className="link" to="/">Home</Link>
+                            <NavLink className={({ isActive }) => isActive ? "custom-active link" : "link"} to="/">Home</NavLink>
                         </li>
                         <li>
-                            <Link className="link" to="/login">Login</Link>
+                            <NavLink className="link" to="/login">Login</NavLink>
                         </li>
                         <li>
-                            <Link className="link" to="/about">About</Link>
+                            <NavLink className="link" to="/about">About</NavLink>
                         </li>
                         <li>
-                            <Link className="link" to="/college">College</Link>
+                            <NavLink className="link" to="/college">College</NavLink>
                         </li>
                         <li>
-                            <Link className="link" to="/users">Users</Link>
+                            <NavLink className="link" to="/users">Users</NavLink>
+                        </li>
+                        <li>
+                            <NavLink className="link" to="/users/list">List</NavLink>
                         </li>
                     </ul>
                 </div>
