@@ -1,0 +1,34 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Sujeet",
+      "age": 22,
+      "email": "sujeet@gmail.com"
+    },
+    {
+      "id": 2,
+      "name": "Robert",
+      "age": 55,
+      "email": "robert@gmail.com"
+    },
+    {
+      "id": 3,
+      "name": "Rolando",
+      "age": 41,
+      "email": "rolando@gmail.com"
+    },
+    {
+      "id": 4,
+      "name": "Dictator",
+      "age": 28,
+      "email": "dictator@gmail.com"
+    },
+    {
+      "id": 5,
+      "name": "Vini",
+      "age": 26,
+      "email": "vini@gmail.com"
+    }
+  ]
+}
