@@ -14,6 +14,7 @@ import { useEffect, useState } from "react"
 import UserListRoutes from "./UserListRoutes"
 import UserAddRoutes from "./UserAddRoutes"
 import { NavLink } from "react-router"
+import UserEditRoute from "./UserEditRoute"
 
 function App() {
   // return (
@@ -87,6 +88,7 @@ function App() {
       <Routes>
         <Route path="/" element={<UserListRoutes />} />
         <Route path="/add" element={<UserAddRoutes />} />
+        <Route path="/edit/:id" element={<UserEditRoute />}/>
       </Routes>
     </div>
   )
