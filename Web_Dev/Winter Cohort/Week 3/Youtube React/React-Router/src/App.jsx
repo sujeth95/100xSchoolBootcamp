@@ -10,11 +10,12 @@ import Department from "./Department"
 import Details from "./Details"
 import UserList from "./UserList"
 import UserDetail from "./UserDetails"
-import { useEffect, useState } from "react"
+import { useActionState, useEffect, useState } from "react"
 import UserListRoutes from "./UserListRoutes"
 import UserAddRoutes from "./UserAddRoutes"
 import { NavLink } from "react-router"
 import UserEditRoute from "./UserEditRoute"
+import './App.css'
 
 function App() {
   // return (
@@ -76,20 +77,120 @@ function App() {
   // )
 
   // -------ROUTES FOR USERLIST AND ADD USER UI---
+  // return (
+  //   <div>
+  //   <ul>
+  //     <li style={{display: "flex", width: "400px", justifyContent: "space-around", listStyle: "none", textDecoration: "none"}}>
+  //       <NavLink to="/">List</NavLink>
+  //       <NavLink to={"/add"}>Add User</NavLink>
+  //     </li>
+  //   </ul>
+  //     {/* <h1>Make Routes and Pages for Add User and User List UI</h1> */}
+  //     <Routes>
+  //       <Route path="/" element={<UserListRoutes />} />
+  //       <Route path="/add" element={<UserAddRoutes />} />
+  //       <Route path="/edit/:id" element={<UserEditRoute />}/>
+  //     </Routes>
+  //   </div>
+  // )
+
+  // ----SIMPLE VALIDATION IN REACT JS--------
+  //   const [name, setName] = useState('');
+  //   const [nameErr, setNameErr] = useState();
+
+  //   // for password
+  //   const [password, setPassword] = useState('');
+  //   const [passErr, setPassErr] = useState();
+
+  //   const handleName = (event) => {
+  //     console.log(event.target.value);
+  //     if (event.target.value.length > 5) {
+  //       setNameErr("Please enter valid username, only 5 characters allowed");
+  //     } else {
+  //       setNameErr();
+  //     }
+  //   }
+
+  //   // HANDLER USED IN VIDEO
+  //   const handlePassword = (event) => {
+  //     let regex = /^[A-Z0-9]+$/i;  //IMPORTANT Remember this.
+  //     if (!regex.test(event.target.value)) {
+  //       setPassErr("Please enter valid password, only numbers and alphabet allowed.")
+  //     } else {
+  //       setPassErr();
+  //     }
+  //   }
+
+  //   // NOTE: Written by myself to remove the error message when the input box is empty. Which the above handler won't do.
+  // //   const handlePassword = (event) => {
+  // //   const value = event.target.value;
+
+  // //   if (!value) {
+  // //     setPassErr();
+  // //     return;
+  // //   }
+
+  // //   const regex = /^[A-Z0-9]+$/i;
+  // //   setPassErr(
+  // //     regex.test(value)
+  // //       ? undefined
+  // //       : "Please enter a valid password using only letters and numbers."
+  // //   );
+  // // };
+
+  //   return (
+  //     <div style={{ margin: "10px" }}>
+  //       <input className={nameErr ? 'error' : ''} type="text" onChange={handleName} placeholder="Enter name" />
+  //       <span className="red-color">{nameErr && nameErr}</span>
+  //       <br />
+  //       <br />
+  //       <input className={passErr ? 'error' : ''} type="text" placeholder="Enter password" onChange={handlePassword} />
+  //       <span className="red-color">{passErr && passErr}</span>
+  //       <br />
+  //       <br />
+  //       <button disabled={nameErr || passErr}>Login</button>
+  //     </div>
+  //   )
+
+  // ------VALIDATION WITH USEACTIONSTATE IN REACT-----------
+  const handleLogin = (preData, formData) => {
+    let name = formData.get('name');
+    let password = formData.get('password');
+    let regex = /^[A-Z0-9]+$/i;
+
+    if (!name || name.length > 5) {
+      return { error: 'Name cannot be empty or Name should not contain more then 5 characters.', name, password }
+    } else if (!regex.test(password)) {
+      return { error: "Password can contain only number and alphabets. ", name, password }
+    } else {
+      return { message: "Login done", name, password }
+    }
+
+    // console.log(name, password);
+  }
+
+
+  const [data, action, pending] = useActionState(handleLogin);
+  // console.log(data);
+
   return (
     <div>
-    <ul>
-      <li style={{display: "flex", width: "400px", justifyContent: "space-around", listStyle: "none", textDecoration: "none"}}>
-        <NavLink to="/">List</NavLink>
-        <NavLink to={"/add"}>Add User</NavLink>
-      </li>
-    </ul>
-      {/* <h1>Make Routes and Pages for Add User and User List UI</h1> */}
-      <Routes>
-        <Route path="/" element={<UserListRoutes />} />
-        <Route path="/add" element={<UserAddRoutes />} />
-        <Route path="/edit/:id" element={<UserEditRoute />}/>
-      </Routes>
+      <h1>Validation with useActionState in React</h1>
+      {
+        data?.message && <span style={{ color: "green" }}>{data?.message}</span>
+      }
+      {
+        data?.error && <span style={{ color: "red" }}>{data?.error}</span>
+      }
+      <form action={action}>
+        <input defaultValue={data?.name} name='name' type="text" placeholder="Enter user name" />
+        <br />
+        <br />
+        <input defaultValue={data?.password} name="password" type="text" placeholder="Enter user password" />
+        <br />
+        <br />
+        <button>Login</button>
+      </form>
     </div>
   )
 }

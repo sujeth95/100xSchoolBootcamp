@@ -1,0 +1,11 @@
+.error {
+    outline: 1px solid red;
+}
+
+.error:focus{
+    outline: 1px soid red;
+}
+
+.red-color{
+    color: red;
+}
