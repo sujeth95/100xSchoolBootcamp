@@ -10,12 +10,14 @@ import Department from "./Department"
 import Details from "./Details"
 import UserList from "./UserList"
 import UserDetail from "./UserDetails"
-import { useActionState, useEffect, useReducer, useState } from "react"
+import { lazy, Suspense, useActionState, useEffect, useReducer, useState } from "react"
 import UserListRoutes from "./UserListRoutes"
 import UserAddRoutes from "./UserAddRoutes"
 import { NavLink } from "react-router"
 import UserEditRoute from "./UserEditRoute"
 import './App.css'
+// import UserLazy from "./UserLazy"
+const UserLazy = lazy(() => import('./UserLazy'))
 
 // const emptyData = {  //This object comes under useReducer topic
 //   name: '',
@@ -241,6 +243,19 @@ function App() {
   //     <button onClick={() => console.log(state)}>Add Details</button>
   //   </div>
   // )
+
+  // -----LAZY LOADING IN REACT JS--------
+  const [load, setLoad] = useState(false);
+
+  return (
+    <div>
+      <h1>Lazy Loading</h1>
+      {
+        load ? <Suspense fallback={<h3>loading...</h3>}> <UserLazy /></Suspense> : null
+      }
+      <button onClick={() => setLoad(true)}>Load User</button>
+    </div>
+  )
 }
 
 export default App
