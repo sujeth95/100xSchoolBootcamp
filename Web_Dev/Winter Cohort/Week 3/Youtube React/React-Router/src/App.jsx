@@ -10,12 +10,24 @@ import Department from "./Department"
 import Details from "./Details"
 import UserList from "./UserList"
 import UserDetail from "./UserDetails"
-import { useActionState, useEffect, useState } from "react"
+import { useActionState, useEffect, useReducer, useState } from "react"
 import UserListRoutes from "./UserListRoutes"
 import UserAddRoutes from "./UserAddRoutes"
 import { NavLink } from "react-router"
 import UserEditRoute from "./UserEditRoute"
 import './App.css'
+
+// const emptyData = {  //This object comes under useReducer topic
+//   name: '',
+//   password: '',
+//   email: '',
+//   city: '',
+//   address: ''
+// }
+
+// const reducer = (data, action) => {  //This function comes under useReducer topic.
+//   return { ...data, [action.type]: action.val }
+// }
 
 function App() {
   // return (
@@ -153,46 +165,82 @@ function App() {
   //   )
 
   // ------VALIDATION WITH USEACTIONSTATE IN REACT-----------
-  const handleLogin = (preData, formData) => {
-    let name = formData.get('name');
-    let password = formData.get('password');
-    let regex = /^[A-Z0-9]+$/i;
+  // const handleLogin = (preData, formData) => {
+  //   let name = formData.get('name');
+  //   let password = formData.get('password');
+  //   let regex = /^[A-Z0-9]+$/i;
 
-    if (!name || name.length > 5) {
-      return { error: 'Name cannot be empty or Name should not contain more then 5 characters.', name, password }
-    } else if (!regex.test(password)) {
-      return { error: "Password can contain only number and alphabets. ", name, password }
-    } else {
-      return { message: "Login done", name, password }
-    }
+  //   if (!name || name.length > 5) {
+  //     return { error: 'Name cannot be empty or Name should not contain more then 5 characters.', name, password }
+  //   } else if (!regex.test(password)) {
+  //     return { error: "Password can contain only number and alphabets. ", name, password }
+  //   } else {
+  //     return { message: "Login done", name, password }
+  //   }
 
-    // console.log(name, password);
-  }
+  //   // console.log(name, password);
+  // }
 
 
-  const [data, action, pending] = useActionState(handleLogin);
-  // console.log(data);
+  // const [data, action, pending] = useActionState(handleLogin);
+  // // console.log(data);
 
-  return (
-    <div>
-      <h1>Validation with useActionState in React</h1>
-      {
-        data?.message && <span style={{ color: "green" }}>{data?.message}</span>
-      }
-      {
-        data?.error && <span style={{ color: "red" }}>{data?.error}</span>
-      }
-      <form action={action}>
-        <input defaultValue={data?.name} name='name' type="text" placeholder="Enter user name" />
-        <br />
-        <br />
-        <input defaultValue={data?.password} name="password" type="text" placeholder="Enter user password" />
-        <br />
-        <br />
-        <button>Login</button>
-      </form>
-    </div>
-  )
+  // return (
+  //   <div>
+  //     <h1>Validation with useActionState in React</h1>
+  //     {
+  //       data?.message && <span style={{ color: "green" }}>{data?.message}</span>
+  //     }
+  //     {
+  //       data?.error && <span style={{ color: "red" }}>{data?.error}</span>
+  //     }
+  //     <form action={action}>
+  //       <input defaultValue={data?.name} name='name' type="text" placeholder="Enter user name" />
+  //       <br />
+  //       <br />
+  //       <input defaultValue={data?.password} name="password" type="text" placeholder="Enter user password" />
+  //       <br />
+  //       <br />
+  //       <button>Login</button>
+  //     </form>
+  //   </div>
+  // )
+
+  // ------USEREDUCER HOOK------------
+
+  // const [state, dispatch,] = useReducer(reducer, emptyData);
+  // // console.log(state);
+
+  // return (
+  //   <div>
+  //     <h1>Use Reducer</h1>
+  //     <input onChange={(event) => dispatch({ val: event.target.value, type: 'name' })} type="text" placeholder="Enter name" />
+  //     <br />
+  //     <br />
+  //     <input onChange={(event) => dispatch({ val: event.target.value, type: 'password' })} type="text" placeholder="Enter password" />
+  //     <br />
+  //     <br />
+  //     <input onChange={(event) => dispatch({ val: event.target.value, type: 'email' })} type="text" placeholder="Enter email" />
+  //     <br />
+  //     <br />
+  //     <input onChange={(event) => dispatch({ val: event.target.value, type: 'city' })} type="text" placeholder="Enter city" />
+  //     <br />
+  //     <br />
+  //     <input onChange={(event) => dispatch({ val: event.target.value, type: 'address' })} type="text" placeholder="Enter address" />
+  //     <br />
+  //     <br />
+
+  //     <ul>
+  //       <li>Name: {state.name}</li>
+  //       <li>Password: {state.password}</li>
+  //       <li>Email: {state.email}</li>
+  //       <li>City: {state.city}</li>
+  //       <li>Address: {state.address}</li>
+  //     </ul>
+
+  //     <button onClick={() => console.log(state)}>Add Details</button>
+  //   </div>
+  // )
 }
 
 export default App
