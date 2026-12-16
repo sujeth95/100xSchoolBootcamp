@@ -1,34 +1,29 @@
 {
   "users": [
     {
-      "id": 1,
-      "name": "Sujeet",
-      "age": 22,
-      "email": "sujeet@gmail.com"
-    },
-    {
-      "id": 2,
-      "name": "Robert",
-      "age": 55,
-      "email": "robert@gmail.com"
-    },
-    {
-      "id": 3,
       "name": "Rolando",
-      "age": 41,
-      "email": "rolando@gmail.com"
+      "age": "31",
+      "email": "rolando@gmail.com",
+      "id": "3"
     },
     {
-      "id": 4,
+      "id": "4",
       "name": "Dictator",
       "age": 28,
       "email": "dictator@gmail.com"
     },
     {
-      "id": 5,
+      "id": "5",
       "name": "Vini",
       "age": 26,
       "email": "vini@gmail.com"
+    },
+    {
+      "name": "testName",
+      "email": "test@gmail.com",
+      "age": 31,
+      "id": "wgWOQQmJUK4"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

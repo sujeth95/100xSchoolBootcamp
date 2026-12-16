@@ -10,14 +10,17 @@ import Department from "./Department"
 import Details from "./Details"
 import UserList from "./UserList"
 import UserDetail from "./UserDetails"
-import { lazy, Suspense, useActionState, useEffect, useReducer, useState } from "react"
+import { React, lazy, Suspense, useActionState, useEffect, useReducer, useState, use } from "react"
 import UserListRoutes from "./UserListRoutes"
 import UserAddRoutes from "./UserAddRoutes"
 import { NavLink } from "react-router"
 import UserEditRoute from "./UserEditRoute"
 import './App.css'
 // import UserLazy from "./UserLazy"
-const UserLazy = lazy(() => import('./UserLazy'))
+// const UserLazy = lazy(() => import('./UserLazy'))  //used in Lazy Loading in React js
+
+import { fetchData } from "./FetchData"
+const userResource = fetchData();
 
 // const emptyData = {  //This object comes under useReducer topic
 //   name: '',
@@ -245,15 +248,75 @@ function App() {
   // )
 
   // -----LAZY LOADING IN REACT JS--------
-  const [load, setLoad] = useState(false);
+  // const [load, setLoad] = useState(false);
+
+  // return (
+  //   <div>
+  //     <h1>Lazy Loading</h1>
+  //     {
+  //       load ? <Suspense fallback={<h3>loading...</h3>}> <UserLazy /></Suspense> : null
+  //     }
+  //     <button onClick={() => setLoad(true)}>Load User</button>
+  //   </div>
+  // )
+
+  // -----USEAPI IN REACT JS 19----------
+  // return (
+  //     <div>
+  //       <h1>use API in React js</h1>
+  //       <Suspense fallback={<p>Loading...</p>}>
+  //         <UsersAPI userResource={userResource} />
+  //       </Suspense>
+  //     </div>
+  //   );
+  // }
+
+  // const UsersAPI = ({ userResource }) => {
+  //   const userData = use(userResource);
+  //   console.log(userData.users);
+
+  //   return (
+  //     <div>
+  //       <h1>Users List</h1>
+  //       {
+  //         userData?.users?.map((user) => (
+  //           <h1 key={user.id}>{user.firstName}</h1>
+  //         ))
+  //       }
+  //     </div>
+  // )
+
+
+  //------COLOR MIXER----------
+  const colors = JSON.parse(localStorage.getItem('color'))
+
+  const [r, setR] = useState(colors && colors.r ? colors.r : 0);
+  const [g, setG] = useState(colors && colors.g ? colors.g : 0);
+  const [b, setB] = useState(colors && colors.b ? colors.b : 0);
+
+  const save = () => {
+    localStorage.setItem("color", JSON.stringify({ r, g, b }));
+  }
 
   return (
     <div>
-      <h1>Lazy Loading</h1>
-      {
-        load ? <Suspense fallback={<h3>loading...</h3>}> <UserLazy /></Suspense> : null
-      }
-      <button onClick={() => setLoad(true)}>Load User</button>
+      <h1>Color Mixer</h1>
+      <div style={{ backgroundColor: `rgb(${r},${g},${b})`, height: 200, width: 200, border: "1px solid black", marginLeft: "5px" }}>
+
+      </div>
+      <label htmlFor="">Red</label>
+      <input value={r} type="range" onChange={(event) => setR(event.target.value)} min={0} max={255} />
+      <br />
+      <br />
+      <label htmlFor="">Green</label>
+      <input value={g} type="range" onChange={(event) => setG(event.target.value)} min={0} max={255} />
+      <br />
+      <br />
+      <label>Blue</label>
+      <input value={b} type="range" onChange={(event) => setB(event.target.value)} min={0} max={255} />
+      <br />
+      <br />
+      <button style={{ marginLeft: "5px" }} onClick={save}>Save Color Combination</button>
     </div>
   )
 }
