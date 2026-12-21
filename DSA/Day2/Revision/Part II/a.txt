@@ -1,2 +1,1 @@
-This is a.txt
-File sent to b.txt
+Write the contents of a.txt in b.txt with uppercase()
