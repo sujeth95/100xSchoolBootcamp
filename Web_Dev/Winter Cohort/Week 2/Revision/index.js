@@ -2,6 +2,15 @@ const express = require('express');
 const app = express();  // instance of a server
 const { z } = require("zod");
 const fs = require('fs');
+const mongoose = require("mongoose");
+
+// Defining Schema 
+const TodoSchema = new mongoose.Schema({
+    title: { required: true, default: "TODO", type: String },
+    description: { type: String, default: "" }
+})
+// Model creation
+const Todo = mongoose.model("Todo", TodoSchema);
 
 // zod in use
 const createTodoSchema = z.object({   //This zod is a function which contains another functions inside it.
@@ -27,8 +36,14 @@ app.post("/notes", (req, res) => {  // Adding notes
             })
         }
 
-        notes.push(data);
-        fs.writeFile('./db.json', () => {notes})
+        // File based approach...
+        // notes.push(data);
+        // fs.writeFile('./db.json', () => { notes })
+
+        let result = Todo.create({
+            title: data.title,
+            description: data.description
+        })
         res.status(201).json({
             success: true,
             message: "TODO created successfully",
