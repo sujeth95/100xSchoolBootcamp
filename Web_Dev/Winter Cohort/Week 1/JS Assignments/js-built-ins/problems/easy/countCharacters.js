@@ -20,16 +20,20 @@
 */
 
 const countCharacters = (statement) => {
-  let result = {};
-  for (let i = 0; i < statement.length; i++) {
+  let output = {};
+  let count = statement.length;
+
+  for (let i = 0; i < count; i++) {
     let char = statement.charAt(i);
-    if (result[char]) {
-      result[char]++;
+    if (output[char]) {
+      output[char]++;
     } else {
-      result[char] = 1;
+      output[char] = 1;
     }
   }
-  return result;
+
+  return output;
+
 };
 module.exports = countCharacters;
 

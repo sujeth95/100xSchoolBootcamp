@@ -1,5 +1,5 @@
 /*
-  Write a function `reve` which takes a string as input and returns the reversed version of the string.
+  Write a function `reverseString(str)` which takes a string as input and returns the reversed version of the string.
 
   What is reversing a string?
   - Reversing a string means rearranging its characters in the opposite order.
@@ -19,7 +19,12 @@
 */
 
 function reverseString(str) {
-  // Your code here
+  let result = "";
+  for (i = str.length - 1; i >= 0; i--) {
+    let char = str.charAt(i);
+    result += char;
+  }
+  return result;
 }
 
 module.exports = reverseString;

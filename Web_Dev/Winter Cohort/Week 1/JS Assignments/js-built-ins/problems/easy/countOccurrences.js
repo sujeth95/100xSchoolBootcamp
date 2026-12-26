@@ -20,9 +20,17 @@
 
 
 function countOccurrences(arr) {
-  // Your code here
+  let result = {};
+  let lengthArray = arr.length;
+  for (i = 0; i < lengthArray; i++) {
+    let char = arr[i];
+    if (result[char]) {
+      result[char]++;
+    } else {
+      result[char] = 1;
+    }
+  }
+  return result;
 }
 
 module.exports = countOccurrences;
-
-

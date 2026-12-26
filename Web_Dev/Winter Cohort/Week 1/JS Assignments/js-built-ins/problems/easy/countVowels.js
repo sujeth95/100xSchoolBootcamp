@@ -26,10 +26,15 @@
 */
 
 function countVowels(str) {
-  // Your code here
+  let counter = 0;
+  let lowStr = str.toLowerCase();
+  for (let i = 0; i < lowStr.length; i++) {
+    let char = lowStr.charAt(i);
+    if (char == 'a' || char == 'e' || char == 'i' || char == 'o' || char == 'u') {
+      counter++;
+    }
+  }
+  return counter;
 }
 
 module.exports = { countVowels };
-
-
-
