@@ -1,10 +1,12 @@
 import { Router } from "express";
-import { signup, signin } from "../controller/users.controller";
+import {signupAuth, signinAuth, allcourseAuth} from "../controller/auth.controller"
+import { protectRoute } from "../middleware/auth";
 const authRouter = Router();
 
 
 
-authRouter.get("/signup", signup);
-authRouter.get("/signin", signin);
+authRouter.post("/signup", signupAuth);
+authRouter.post("/signin", signinAuth);
+authRouter.post('/getallcourses',protectRoute, allcourseAuth)
 
 export default authRouter;

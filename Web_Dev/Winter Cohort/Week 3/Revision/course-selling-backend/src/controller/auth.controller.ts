@@ -54,3 +54,9 @@ export const signinAuth = async (req: Request, res: Response) => {
         message: "Login successful", token
     });
 }
+
+export const allcourseAuth = (req: Request, res: Response) => {
+    return res.status(200).json({
+        message: "course fetched successfully"
+    })
+}
