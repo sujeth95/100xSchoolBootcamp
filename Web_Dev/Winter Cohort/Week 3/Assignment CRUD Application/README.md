@@ -1,0 +1,23 @@
+# TODO REST API
+- **Tech Stack Used** - Typescript, Express.js, MongoDB, Mongoose, Zod
+- **Runtime Used** - BUN
+- **Problem Statement** 
+    - Build a REST API for a TODO Management System where users can create, read, update and delete their tasks.
+    - This application stores all TODOs in MongoDB. Use Express.js for creating API routes and Zod for validating incoming requests.
+- **Learning Objectives:**
+    - Understand HTTP methods: GET, POST, PUT, PATCH, DELETE
+    - Build REST API using Express.js
+    - Understand route parameters, query parameters and request bodies.
+    - Perform CRUD operations using MongoDB and Mongoose.
+    - Validate user input using Zod
+    - Return appropirate HTTP status codes and JSON responses.
+- **Functionality Accomplished:**
+    - Create a TODO with valid title and description. ✅
+    - Reject TODO creation when title is missing or too short. ✅
+    - Fetch all TODOs from MongoDB. ✅
+    - Fetch a single TODO using its ID. ✅
+    - Return 404 when a TODO does not exist. ✅
+    - Update the title and description of a TODO. ✅
+    - Toggle completed from false to true and back to false. ✅
+    - Delete a TODO and verify it no longer exists. ✅
+    - Ensure data remains stored after restarting the server. ✅

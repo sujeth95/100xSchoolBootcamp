@@ -1,0 +1,21 @@
+{
+  "name": "assignment-crud-application",
+  "module": "index.ts",
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch run src/index.ts"
+  },
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "@types/express": "^5.0.6"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongoose": "^9.14.2",
+    "zod": "^4.6.7"
+  }
+}
